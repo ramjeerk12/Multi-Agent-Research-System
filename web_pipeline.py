@@ -58,7 +58,7 @@ def search(topic) -> str:
         web_search = None
     if web_search is not None:
         call = getattr(web_search, "invoke", web_search)
-        return to_text(with_retry(lambda: call(topic[:400])))
+        return to_text(with_retry(lambda: call({"query": topic[:400]})))
     result = with_retry(lambda: agents.build_search_agent().invoke(
         {"messages": [("user", f"Find recent, reliable and detailed information about: {topic}")]}))
     return to_text(result["messages"][-1])

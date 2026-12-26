@@ -29,7 +29,7 @@ def main():
         import uvicorn
         from server import app
     except ImportError as exc:
-        sys.exit(f"Missing package: {exc}\nRun: pip install -r requirements-web.txt")
+        sys.exit(f"Missing package: {exc}\nRun: pip install -r requirements.txt")
     port = free_port()
     url = f"http://127.0.0.1:{port}"
     print(f"\nRelay is running at {url}\nKeep this window open. Press Ctrl+C to stop.\n")
