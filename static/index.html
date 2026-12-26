@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay — multi-agent research</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="dots"><i></i><i></i><i></i><i></i></span>Relay</a>
+    <nav>
+      <button class="btn quiet" id="historyBtn">History</button>
+      <button class="btn quiet" id="themeBtn">Dark mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <p class="banner" id="banner" hidden></p>
+
+    <section class="ask">
+      <h1>Four agents. One topic. A reviewed report.</h1>
+      <form id="form">
+        <label class="sr" for="topic">Research topic</label>
+        <textarea id="topic" rows="1" maxlength="500" placeholder="What should the agents research?"></textarea>
+        <button type="button" class="btn quiet" id="micBtn" hidden>Speak</button>
+        <button type="submit" class="btn primary" id="runBtn">Start research</button>
+        <button type="button" class="btn stop" id="stopBtn" hidden>Stop</button>
+      </form>
+      <div class="chips" id="chips">
+        <button>Solid-state batteries in 2026</button>
+        <button>How AI agents are used in healthcare</button>
+        <button>India's semiconductor mission</button>
+      </div>
+    </section>
+
+    <section class="stage" aria-label="Agent progress">
+      <div class="track"><div class="fill" id="fill"></div><div class="parcel" id="parcel" aria-hidden="true"></div></div>
+      <ol class="agents">
+        <li data-agent="search">
+          <div class="scene radar" aria-hidden="true"><i></i><i></i><b></b></div>
+          <h2>Search</h2><p>Finds recent sources</p><span class="status">Waiting</span>
+        </li>
+        <li data-agent="reader">
+          <div class="scene scan" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+          <h2>Reader</h2><p>Scrapes the best page</p><span class="status">Waiting</span>
+        </li>
+        <li data-agent="writer">
+          <div class="scene type" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <h2>Writer</h2><p>Drafts the report</p><span class="status">Waiting</span>
+        </li>
+        <li data-agent="critic">
+          <div class="scene lens" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+          <h2>Critic</h2><p>Reviews and scores it</p><span class="status">Waiting</span>
+        </li>
+      </ol>
+      <div class="meta">
+        <span id="stageMsg" role="status">Ready when you are.</span>
+        <span id="timer">00:00</span>
+      </div>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="report" aria-selected="true">Report</button>
+        <button role="tab" data-tab="critic" aria-selected="false">Critic review</button>
+        <button role="tab" data-tab="sources" aria-selected="false">Sources</button>
+        <button role="tab" data-tab="search" aria-selected="false">Search notes</button>
+        <button role="tab" data-tab="reader" aria-selected="false">Scraped text</button>
+      </div>
+
+      <div class="layout">
+        <div class="paper">
+          <article id="panel-report" class="panel md"></article>
+          <article id="panel-critic" class="panel md" hidden></article>
+          <div id="panel-sources" class="panel" hidden></div>
+          <article id="panel-search" class="panel md" hidden></article>
+          <article id="panel-reader" class="panel md" hidden></article>
+        </div>
+
+        <aside>
+          <div class="score" id="score" hidden>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="arc" id="arc" cx="60" cy="60" r="52"/></svg>
+            <strong id="scoreText"></strong>
+            <span>Critic's score</span>
+          </div>
+          <dl class="stats">
+            <div><dt>Words</dt><dd id="words">0</dd></div>
+            <div><dt>Reading time</dt><dd id="readTime">0 min</dd></div>
+            <div><dt>Sources found</dt><dd id="srcCount">0</dd></div>
+          </dl>
+          <div class="actions">
+            <button class="btn" id="copyBtn">Copy report</button>
+            <button class="btn" id="mdBtn">Download Markdown</button>
+            <button class="btn" id="pdfBtn">Save as PDF</button>
+            <button class="btn" id="speakBtn">Read aloud</button>
+          </div>
+          <nav class="toc" id="toc" aria-label="Report sections"></nav>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-label="History" inert>
+    <div class="drawer-head"><h2>History</h2><button class="btn quiet" id="closeBtn">Close</button></div>
+    <label class="sr" for="filter">Search history</label>
+    <input id="filter" type="search" placeholder="Search past topics">
+    <ul id="historyList"></ul>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="/static/vendor/marked.min.js"></script>
+  <script src="/static/vendor/purify.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

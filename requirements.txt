@@ -1,0 +1,80 @@
+
+# ==========================================
+# MULTI-AGENT RESEARCH SYSTEM
+# ==========================================
+
+# OpenAI API
+openai
+
+# LangChain Core and Framework
+langchain
+langchain-core
+langchain-community
+langchain-openai
+
+# Agent Orchestration
+langgraph
+langgraph-prebuilt
+
+# LCEL and Runnables
+# Included in langchain-core
+
+# Tavily Search Tool
+tavily-python
+
+# Web Scraping - BeautifulSoup
+beautifulsoup4
+requests
+lxml
+
+# HTML Parsing
+html5lib
+
+# Environment Variables
+python-dotenv
+
+# Data Validation and Structured Outputs
+pydantic
+
+# HTTP Requests and Async Support
+httpx
+aiohttp
+
+# Utilities
+tenacity
+tiktoken
+
+# JSON and Data Processing
+orjson
+
+# Logging and Monitoring
+loguru
+
+# ==========================================
+# OPTIONAL: API BACKEND
+# ==========================================
+
+fastapi
+uvicorn[standard]
+
+# ==========================================
+# OPTIONAL: FRONTEND INTEGRATION
+# ==========================================
+
+streamlit
+
+# ==========================================
+# DEVELOPMENT AND CODE QUALITY
+# ==========================================
+
+ipykernel
+jupyter
+pytest
+black
+
+
+# LLM Provider
+langchain-groq
+
+# Logging / Terminal Output
+rich
